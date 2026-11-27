@@ -12,7 +12,6 @@ def FDMd2dx2(L, BCleft, BCright, N = 100):
     A = None
     BCcorr = None
     if isinstance(BCright, Neumann):
-        print("BCright: Neumann")
         dx = L/(N + 1/2)
         grid = np.linspace(dx, L - dx/2, N)
         sub = np.ones(N-1)
@@ -23,7 +22,6 @@ def FDMd2dx2(L, BCleft, BCright, N = 100):
         BCcorr = np.array([BCleft.value/dx**2] + [0]*(N-2) + [BCright.value/dx])
         
     else:
-        print("BCright: Dirichlet")
         dx = L/(N+1)
         grid = np.linspace(dx, L-dx, N)
         sub = np.ones(N-1)
