@@ -13,7 +13,15 @@ def FDMd2dx2(L, BCleft, BCright, N = 100):
     BCcorr = None
     if isinstance(BCright, Neumann):
         print("BCright: Neumann")
-
+        dx = L/(N + 1/2)
+        grid = np.linspace(dx, L - dx/2, N)
+        sub = np.ones(N-1)
+        main = -2*np.ones(N)
+        sup = np.ones(N-1)
+        A = np.diag(main, 0) + np.diag(sub, -1) + np.diag(sup, 1)
+        A[-1,-1] = -1
+        BCcorr = np.array([BCleft.value/dx**2] + [0]*(N-2) + [BCright.value/dx])
+        
     else:
         print("BCright: Dirichlet")
         dx = L/(N+1)
@@ -30,7 +38,7 @@ def FDMd2dx2(L, BCleft, BCright, N = 100):
 if __name__ == "__main__":
     L = 10
     BCleft = Dirichlet(np.sin(0))
-    BCright = Dirichlet(np.sin(L))
+    BCright = Neumann(np.cos(L))
     N = 100
     
     
