@@ -24,7 +24,7 @@ class VanDerPol(IVP):
 y0 = np.array([2 , 0])
 mus = [10, 15, 22, 33, 47, 68, 100, 150, 220, 330, 470, 650, 1000] # för uppgift 4.3, 4.4 & 4.5, RK34 slutar fungera ungefär vid mu > 600
 t0 = 0
-x = 4.6 # vilken uppgift som ska lösas, 4.6 ger jämförelse mellan RK34, RK45, och ScipyBDF
+x = 4.1 # vilken uppgift som ska lösas, 4.6 ger jämförelse mellan RK34, RK45, och ScipyBDF
 
 
 if x == 4.1:
@@ -36,11 +36,11 @@ if x == 4.1:
     solver.integrate()
     
     plt.figure()
-    plt.title("y2 över tid, mu=100, y0 = [2,0]")
+    plt.title("y1 över tid, mu=100, y0 = [0.2,0]")
     plt.xlabel("tid")
-    plt.ylabel("y2")
+    plt.ylabel("y1")
     
-    plt.plot(solver.grid, solver.us[:, 1]) #ändra mellan 1&0 för att se y2 eller y1
+    plt.plot(solver.grid, solver.us[:, 0]) #ändra mellan 1&0 för att se y2 eller y1
     plt.show() 
     
     n = 5 #antalet 
@@ -49,7 +49,7 @@ if x == 4.1:
     plt.ylabel("y2")
     for x in range(n): # n som alla hamnar på samma kurva.
         mu = 100
-        y0 = np.array([(x+1)/5 , x*5])
+        y0 = np.array([(x+1)/5 , x*10])
         vanderpolproblem = VanDerPol(0, 2*mu, y0, mu)
             
         solver = RK34(vanderpolproblem, N = 100, tol = 1e-6, adaptive= True)
@@ -62,7 +62,7 @@ if x == 4.1:
 
 if x == 4.2:
     mu = 100
-    y0 = np.array([2 , 0])
+    y0 = np.array([0.2 , 0])
     vanderpolproblem = VanDerPol(0, 2*mu, y0, mu)
     solver = RK34(vanderpolproblem, N = 100, tol = 1e-6, adaptive= True)
     solver.integrate()
@@ -75,7 +75,7 @@ if x == 4.2:
     
 if x == 4.3:
     steps_rk34 = []
-
+    start_time = time.perf_counter()
     for mu in mus:
         T_stiff = 0.7 * mu
         vdp_stiff = VanDerPol(t0, T_stiff, y0, mu)
@@ -83,7 +83,9 @@ if x == 4.3:
         solver_rk34 = RK34(vdp_stiff, N=1, tol=1e-8, adaptive=True)
         solver_rk34.integrate()
         steps_rk34.append(len(solver_rk34.grid) - 1)
-
+    end_time = time.perf_counter()
+    result = (end_time - start_time)
+    print(f"Total time was {result} seconds for the list: {mus}")
     plt.loglog(mus, steps_rk34, label="RK34", marker='o')
     plt.title("Total steps vs Stiffness parameter (mu)")
     plt.xlabel("Stiffness parameter (mu)")
