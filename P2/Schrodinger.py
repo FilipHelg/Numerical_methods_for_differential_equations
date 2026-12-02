@@ -9,7 +9,7 @@ from SturmLiouville import FDMSturmLiouville
 if __name__ == "__main__":
     # Display parameters
     C = 1000
-    D = 1000
+    D = 4000
     V0 = 0.1
     
     # Setup
@@ -28,12 +28,21 @@ if __name__ == "__main__":
     Es, Vs = Es[ind], Vs[:, ind]
 
     x_full = np.concatenate(([0], grid, [L]))
+    plt.figure(figsize=(13, 6))
+    plt.subplot(1, 2, 1)
     for k in range(6):
         u_full = np.concatenate(([0], Vs[:, k], [Vs[-1, k]]))
         plt.plot(x_full, C*u_full + Es[k], label=f"$\\lambda_{{{k+1}}}$ = {Es[k]:.8g}")
         plt.plot(x_full, 0*u_full + Es[k], color="grey", linestyle="--")
     plt.plot(x_full, V0*V(x_full), "k")
-    plt.xlabel("x"); plt.ylabel("u(x)"); plt.legend(); plt.title("Harmonic oscillator")
+    plt.xlabel("x"); plt.ylabel("u(x)"); plt.title("Harmonic oscillator")
+    plt.subplot(1, 2, 2)
+    for k in range(6):
+        u_full = np.concatenate(([0], Vs[:, k], [Vs[-1, k]]))
+        plt.plot(x_full, D*np.abs(u_full)**2 + Es[k], label=f"$\\lambda_{{{k+1}}}$ = {Es[k]:.8g}")
+        plt.plot(x_full, 0*u_full + Es[k], color="grey", linestyle="--")
+    plt.plot(x_full, V0*V(x_full), "k")
+    plt.xlabel("x"); plt.ylabel("$|u(x)|^2$"); plt.title("Harmonic oscillator - probability density")
     plt.show()
 
     # Three wells
@@ -46,12 +55,21 @@ if __name__ == "__main__":
     Es, Vs = Es[ind], Vs[:, ind]
 
     x_full = np.concatenate(([0], grid, [L]))
+    plt.figure(figsize=(13, 6))
+    plt.subplot(1, 2, 1)
     for k in range(18):
         u_full = np.concatenate(([0], Vs[:, k], [Vs[-1, k]]))
         plt.plot(x_full, C*u_full + Es[k], label=f"$\\lambda_{{{k+1}}}$ = {Es[k]:.8g}")
         plt.plot(x_full, 0*u_full + Es[k], color="grey", linestyle="--")
     plt.plot(x_full, V0*V(x_full), "k")
-    plt.xlabel("x"); plt.ylabel("u(x)"); plt.legend(); plt.title("Three wells")
+    plt.xlabel("x"); plt.ylabel("u(x)"); plt.title("Three wells")
+    plt.subplot(1, 2, 2)
+    for k in range(18):
+        u_full = np.concatenate(([0], Vs[:, k], [Vs[-1, k]]))
+        plt.plot(x_full, D*np.abs(u_full)**2 + Es[k], label=f"$\\lambda_{{{k+1}}}$ = {Es[k]:.8g}")
+        plt.plot(x_full, 0*u_full + Es[k], color="grey", linestyle="--")
+    plt.plot(x_full, V0*V(x_full), "k")
+    plt.xlabel("x"); plt.ylabel("$|u(x)|^2$"); plt.title("Three wells - probability density")
     plt.show()
 
     # First given example
@@ -64,12 +82,21 @@ if __name__ == "__main__":
     Es, Vs = Es[ind], Vs[:, ind]
 
     x_full = np.concatenate(([0], grid, [L]))
+    plt.figure(figsize=(13, 6))
+    plt.subplot(1, 2, 1)
     for k in range(3):
         u_full = np.concatenate(([0], Vs[:, k], [Vs[-1, k]]))
         plt.plot(x_full, C*u_full + Es[k], label=f"$\\lambda_{{{k+1}}}$ = {Es[k]:.8g}")
         plt.plot(x_full, 0*u_full + Es[k], color="grey", linestyle="--")
     plt.plot(x_full, V0*V(x_full), "k")
-    plt.xlabel("x"); plt.ylabel("u(x)"); plt.legend(); plt.title("0.5 - $|x - 0.5|$ example")
+    plt.xlabel("x"); plt.ylabel("u(x)"); plt.title("0.5 - $|x - 0.5|$ example")
+    plt.subplot(1, 2, 2)
+    for k in range(3):
+        u_full = np.concatenate(([0], Vs[:, k], [Vs[-1, k]]))
+        plt.plot(x_full, D*np.abs(u_full)**2 + Es[k], label=f"$\\lambda_{{{k+1}}}$ = {Es[k]:.8g}")
+        plt.plot(x_full, 0*u_full + Es[k], color="grey", linestyle="--")
+    plt.plot(x_full, V0*V(x_full), "k")
+    plt.xlabel("x"); plt.ylabel("$|u(x)|^2$"); plt.title("0.5 - $|x - 0.5|$ example - probability density")
     plt.show()
 
     # Second given example
@@ -82,12 +109,21 @@ if __name__ == "__main__":
     Es, Vs = Es[ind], Vs[:, ind]
 
     x_full = np.concatenate(([0], grid, [L]))
+    plt.figure(figsize=(13, 6))
+    plt.subplot(1, 2, 1)
     for k in range(3):
         u_full = np.concatenate(([0], Vs[:, k], [Vs[-1, k]]))
         plt.plot(x_full, C*u_full + Es[k], label=f"$\\lambda_{{{k+1}}}$ = {Es[k]:.8g}")
         plt.plot(x_full, 0*u_full + Es[k], color="grey", linestyle="--")
     plt.plot(x_full, V0*V(x_full), "k")
-    plt.xlabel("x"); plt.ylabel("u(x)"); plt.legend(); plt.title(f"sin$^2(\pi x)$ example")
+    plt.xlabel("x"); plt.ylabel("u(x)"); plt.title(f"sin$^2(\pi x)$ example")
+    plt.subplot(1, 2, 2)
+    for k in range(3):
+        u_full = np.concatenate(([0], Vs[:, k], [Vs[-1, k]]))
+        plt.plot(x_full, D*np.abs(u_full)**2 + Es[k], label=f"$\\lambda_{{{k+1}}}$ = {Es[k]:.8g}")
+        plt.plot(x_full, 0*u_full + Es[k], color="grey", linestyle="--")
+    plt.plot(x_full, V0*V(x_full), "k")
+    plt.xlabel("x"); plt.ylabel("$|u(x)|^2$"); plt.title(f"sin$^2(\pi x)$ example - probability density")
     plt.show()
 
     # Flat well
@@ -101,10 +137,19 @@ if __name__ == "__main__":
     Es, Vs = Es[ind], Vs[:, ind]
 
     x_full = np.concatenate(([0], grid, [L]))
+    plt.figure(figsize=(13, 6))
+    plt.subplot(1, 2, 1)
     for k in range(3):
         u_full = np.concatenate(([0], Vs[:, k], [Vs[-1, k]]))
         plt.plot(x_full, C*u_full + Es[k], label=f"$\\lambda_{{{k+1}}}$ = {Es[k]:.8g}")
         plt.plot(x_full, 0*u_full + Es[k], color="grey", linestyle="--")
     plt.plot(x_full, V0*V(x_full), "k")
-    plt.xlabel("x"); plt.ylabel("u(x)"); plt.legend(); plt.title("Normal potential well")
+    plt.xlabel("x"); plt.ylabel("u(x)"); plt.title("Normal potential well")
+    plt.subplot(1, 2, 2)
+    for k in range(3):
+        u_full = np.concatenate(([0], Vs[:, k], [Vs[-1, k]]))
+        plt.plot(x_full, D*np.abs(u_full)**2 + Es[k], label=f"$\\lambda_{{{k+1}}}$ = {Es[k]:.8g}")
+        plt.plot(x_full, 0*u_full + Es[k], color="grey", linestyle="--")
+    plt.plot(x_full, V0*V(x_full), "k")
+    plt.xlabel("x"); plt.ylabel("$|u(x)|^2$"); plt.title("Normal potential well - probability density")
     plt.show()
