@@ -3,7 +3,6 @@ import matplotlib.pyplot as plt
 from FDMd2dx2 import FDMd2dx2, Dirichlet, add_boundaries
 
 
-
 L = 10    
 E = 1.9* 10**11             
 q_val = -50 * 10**3          
@@ -24,9 +23,7 @@ rhs_u = M / (E * I_func(grid))
 u = np.linalg.solve(A, rhs_u - BCcorr)
 
 mid_index = N // 2
-print("Midpoint x =", grid[mid_index], "m")
-print(f"Midpoint deflection u(L/2) = {u[mid_index]:.8g} m")
-print(f"Midpoint deflection u(L/2) = {u[mid_index] * 1000:.8g} mm")
+print(f"midpoint deflection = {u[mid_index]*1000} mm")
 
 xx, uu = add_boundaries(grid, u, L, dx, bc_left, bc_right)
 

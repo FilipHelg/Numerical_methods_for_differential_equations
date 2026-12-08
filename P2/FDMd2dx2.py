@@ -5,7 +5,6 @@ import scipy.sparse as sparse
 import scipy.sparse.linalg
 import matplotlib.pyplot as plt
 
-
 ## BCs ####
 
 class BC( object ):
@@ -17,7 +16,6 @@ class Dirichlet(BC):
     def __init__ (self , value):
         BC.__init__(self, value)
         self.type = "Dirichlet"
-
 
 class Neumann(BC):
     def __init__(self, value):
@@ -87,15 +85,15 @@ def y_hom(x):
 def f_hom(x):
     return -(np.pi**2) * np.sin(np.pi * x)
 
-#nonhom y(x) = e^x * cos(2x)
+#nonhom y(x) = ln(x+2)
 def y_nonhom(x):
-    return np.exp(x) * np.cos(2 * x)
+    return np.log(x + 2)
 
 def dy_nonhom(x):
-    return np.exp(x) * (np.cos(2 * x) - 2 * np.sin(2 * x))
+    return 1 / (x + 2)
 
 def f_nonhom(x):
-    return np.exp(x) * (-3 * np.cos(2 * x) - 4 * np.sin(2 * x))
+    return -1 / (x + 2)**2
 
 
 # hom D+D
@@ -118,7 +116,7 @@ plt.show()
 
 # nonhom D+N
 L2 = 2.0
-bc_l2 = Dirichlet(y_nonhom(0.0))
+bc_l2 = Dirichlet(y_nonhom(0))
 bc_r2 = Neumann(dy_nonhom(L2))
 dx2, grid2, A2, BCcorr2 = FDMd2dx2(L2, bc_l2, bc_r2, N=40)
 u2 = np.linalg.solve(A2, f_nonhom(grid2) - BCcorr2)
@@ -130,7 +128,7 @@ plt.plot(x_plot, y_nonhom(x_plot))
 plt.plot(xx2, uu2, "o")
 plt.xlabel("x")
 plt.ylabel("y(x)")
-plt.title("nonhom dirichlet + neumanny y(x) =e^x * cos(2x)")
+plt.title("nonhom dirichlet + neumanny y(x) = ln(2+x)")
 plt.grid(True)
 plt.show()
 

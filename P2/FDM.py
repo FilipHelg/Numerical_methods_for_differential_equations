@@ -29,7 +29,6 @@ def FDMd2dx2(L, BCleft, BCright, N = 100):
         sup = np.ones(N-1)
         A = np.diag(main, 0) + np.diag(sub, -1) + np.diag(sup, 1)
         BCcorr = np.array([BCleft.value/dx**2] + [0]*(N-2) + [BCright.value/dx**2])
-
         
     return dx, grid, A, BCcorr
 
