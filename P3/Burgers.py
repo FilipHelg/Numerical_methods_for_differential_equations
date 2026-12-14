@@ -20,8 +20,8 @@ def LW(U0, L, T, Nx, Nt):
     return U, tgrid
 
 def ViscousSolver(U0, L, T, Nx, Nt, d):
-    dx = 1/Nx
-    dt = 1/Nt
+    dx = L/Nx
+    dt = T/Nt
     tgrid = np.linspace(0, T, Nt + 1)
     U = np.zeros((Nt+1, len(U0)))
     U[0] = U0
@@ -41,7 +41,7 @@ def ViscousSolver(U0, L, T, Nx, Nt, d):
 if __name__ == "__main__":
     # Basic example
     L = 1
-    T = 0.1
+    T = 1
     Nx = 300
     Nt = 1000
 
@@ -72,7 +72,7 @@ if __name__ == "__main__":
 
     # Double pulse
     L = 1
-    T = 0.1
+    T = 1
     Nx = 300
     Nt = 1000
     
