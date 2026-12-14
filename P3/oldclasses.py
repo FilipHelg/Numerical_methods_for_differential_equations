@@ -31,7 +31,7 @@ class Solver():
         self.u = ivp.y0.copy()
         self.N = N
         self.h = (( ivp.T - ivp.t0) / N)
-        self.grid = np. linspace ( ivp.t0 , ivp.T, N + 1)
+        self.grid = np.linspace(ivp.t0 , ivp.T, N + 1)
         
         
     def step(tn, un):

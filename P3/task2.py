@@ -1,6 +1,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from oldclasses import LTE, ExplicitEuler, TrapezoidalRule, Dirichlet, FDMd2dx2, add_boundaries
+
+
 #2.1
 class DiffusionSolver(ExplicitEuler):
     def __init__(self, g, T, N, M, L=1):
@@ -39,7 +41,7 @@ def plot_solution(solver, title="", top_down=False):
     
     fig = plt.figure()
     ax = fig.add_subplot(projection='3d')
-    ax.plot_surface(TT, XX, U, cmap=plt.colormaps['viridis'])
+    ax.plot_surface(TT, XX, U, cmap=plt.colormaps['viridis']) # cmap enl instruktion
     ax.set_xlabel('t')
     ax.set_ylabel('x')
     ax.set_zlabel('u(t,x)')
@@ -63,4 +65,55 @@ def g3(x):
     return np.sin(np.pi * x)**2
 
 if __name__ == "__main__":
-    exit
+    # 2.2 
+    T = 0.2
+    for N in [20, 40]:
+        print("N =", N)
+        M_test = [
+            int(0.9 * 2 * T * (N + 1)**2),
+            int(0.97 * 2 * T * (N + 1)**2),
+            int(2 * T * (N + 1)**2),
+            int(1.05 * 2 * T * (N + 1)**2),
+        ]
+        for M in M_test:
+            solver = DiffusionSolver(g1, T, N, M)
+            solver.integrate()
+            cfl = solver.h / solver.dx**2
+            print("M =", M, "dt/dx^2 =", round(cfl, 4), "max|U| =", np.max(np.abs(solver.us)))
+
+    #2.3
+    N = 30
+    T = 0.1
+
+    # (dt/dx^2 < 0.5)
+    M_stable = 200
+    ee_stable = DiffusionSolver(g1, T, N, M_stable)
+    ee_stable.integrate()
+    plot_solution(ee_stable, title=f"Explicit Euler stable (dt/dx^2 = {ee_stable.h / ee_stable.dx**2:.1f})")
+
+    # (dt/dx^2 > 0.5) veeery slightly
+    M_unstable = 185
+    ee_unstable = DiffusionSolver(g1, T, N, M_unstable)
+    ee_unstable.integrate()
+    plot_solution(ee_unstable, title=f"Explicit Euler unstable (dt/dx^2 = {ee_unstable.h / ee_unstable.dx**2:.1f})")
+
+
+    #2.6
+    cn1 = CrankNicolson(g1, T, N, M_unstable)
+    cn1.integrate()
+    plot_solution(cn1, title=f"Crank-Nicolson (dt/dx^2 = {cn1.h / cn1.dx**2:.1f})")
+
+    # larger time step 
+    M_small = 10
+    cn2 = CrankNicolson(g1, T, N, M_small)
+    cn2.integrate()
+    plot_solution(cn2, title=f"Crank-Nicolson large dt (dt/dx^2 = {cn2.h / cn2.dx**2:.1f})")
+
+    # stability verification
+    cn_g2 = CrankNicolson(g2, 0.2, 40, 25)
+    cn_g2.integrate()
+    plot_solution(cn_g2, title="Crank-Nicolson, g2(x) = x^2(1-x)")
+
+    cn_g3 = CrankNicolson(g3, 0.2, 40, 25)
+    cn_g3.integrate()
+    plot_solution(cn_g3, title="Crank-Nicolson, g3(x) = sin^2(pi*x)")
